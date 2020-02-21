@@ -2,7 +2,7 @@ There are a set of prebuilt scripts that you can find in the 'CutScene' folder. 
 
 ***
 
-Current Scripts
+## Current Scripts
 * scrCutSceneMove(Object, Speed, XDest, YDest, Relative)
 * scrCutScenePath(Object, Path, Speed)
 * scrCutSceneEnd()
@@ -17,9 +17,10 @@ Current Scripts
 ***
 
 First, create an array that will hold the sections of the scene
+## Example
 
 ```
-    CutScene = //A group of scenes
+    CutScene =
     [
     ];
 ```
@@ -28,6 +29,11 @@ First, create an array that will hold the sections of the scene
 
 Next, fill in the array with the scripts in the order you want. Make sure to include the required arguments
 
+## Format
+```
+[ScriptName, Argument0, Argument1, Argument2, etc]
+```
+## Example
 ```
 CutScene = //A group of scenes
 [
@@ -40,11 +46,13 @@ CutScene = //A group of scenes
     [scrCutSceneFinish]
 ];
 ```
+**Note: Make sure to include the 'scrCutSceneFinish' to finish the cutscene. If you don't, the cutscene will never end.**
 
 ***
 
 That is it! To execute the cutscene, run the 'scrCreateCutScene' script and enter the cutscene array as one of the arguments.
 
+## Example
 ```
  scrCreateCutScene(CutScene);
 ```
