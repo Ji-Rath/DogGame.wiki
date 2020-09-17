@@ -9,6 +9,8 @@ The first thing is understanding the format. Using the example below as a refere
 
 ### Example
 ```
+var Text = "", TextInitial, TextExt = [], Line = 0;
+
 Text[Line] = "Hey its a %ccrab";
 TextInitial[Line] = new TextInit(0.05, c_black, 0, oDog);
 TextExt[Line] = [c_red];
@@ -33,7 +35,7 @@ Current special formats possible:
 * '%s' - Script
 ### Example
 ```
-var Text, TextInitial, TextExt, Line;
+var Text = "", TextInitial, TextExt = [], Line = 0;
 
 Text[Line] = "Hey its a crab";
 TextInitial[Line] = new TextInit(0.05, c_black, 0, oDog);
