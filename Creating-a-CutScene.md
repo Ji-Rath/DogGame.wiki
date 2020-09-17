@@ -35,19 +35,18 @@ Next, fill in the array with the scripts in the order you want. Make sure to inc
 ```
 ## Example
 ```
-var Text, TextInitial, TextExt, Line;
+var Text = "", TextInitial, TextExt = [], Line = 0;
 
 Text[Line] = "Hey its a crab";
 TextInitial[Line] = new TextInit(0.05, c_black, 0, oDog);
 TextExt[Line] = [];
 
 Line++;
-
-Text[Line] = "look ok we get it, u were bullied as a kid, %fi really dont care";
+Text[Line] = "%slook ok we get it, u were bullied as a kid, %fi really dont %ccare";
 TextInitial[Line] = new TextInit(0.05, c_red, 0, oCrab);
-TextExt[Line] = [0.1];
+TextExt[Line] = [[show_debug_message, "test!"],0.1, c_green];
 
-CutScene = //A group of scenes - "CutScene" is the name of the cutscene
+CutScene = //A group of scenes
 [
     [scrCutSceneMove, instance_find(oDog,0), 3, 2440, 1152, false],
     [scrCutSceneWait, 1],
@@ -58,7 +57,9 @@ CutScene = //A group of scenes - "CutScene" is the name of the cutscene
     [scrCutSceneFinish]
 ];
 ```
+
 **Note: Make sure to include the 'scrCutSceneFinish' to finish the cutscene. If you don't, the cutscene will never end.**
+![CutSceneExample](https://media.giphy.com/media/AgMoq0oVyRoIuBdcEM/giphy.gif)
 
 ***
 
