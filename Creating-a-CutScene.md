@@ -35,6 +35,8 @@ Next, fill in the array with the scripts in the order you want. Make sure to inc
 ```
 ## Example
 ```
+var Text, TextInitial, TextExt, Line;
+
 Text[Line] = "Hey its a crab";
 TextInitial[Line] = new TextInit(0.05, c_black, 0, oDog);
 TextExt[Line] = [];
