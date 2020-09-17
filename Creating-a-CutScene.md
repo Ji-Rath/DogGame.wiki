@@ -1,18 +1,18 @@
-There are a set of prebuilt scripts that you can find in the 'CutScene' folder. Using those scripts, you can create a system  to execute the scripts to create a scene.
+There are a set of prebuilt scripts that you can find in the 'CutScene' folder. Using those scripts, you can create a system  to execute the scripts to create a scene. (Optional arguments in each script will have an '*' next to them)
 
 ***
 
 ## Current Scripts
-* scrCutSceneMove(Object, Speed, XDest, YDest, Relative)
-* scrCutScenePath(Object, Path, Speed)
-* scrCutSceneEnd()
-* scrCutSceneWait(Time)
-* scrCutSceneTextBox(TextBoxArray)
-* scrCutSceneBattle(Enemy)
-* scrCutSceneFinish()
-* scrCutSceneEmote(Sprite)
-* scrCutSceneCamera(Target)
-* scrCutSceneMoveToObject(Object, Speed, ObjectFollow, FinishDistance)
+* scrCutSceneMove(Object, Speed, XDest, YDest, Relative) - Move selected object to position
+* scrCutScenePath(Object, Path, Speed) - Have selected object follow path
+* scrCutSceneEnd() - Internal use only
+* scrCutSceneWait(Time) - Wait a set time (seconds)
+* scrCutSceneTextBox(TextArray, *TextInitStruct = new TextInit(), *TextExtStruct = []) - Create a textbox message
+* scrCutSceneBattle(Enemy) - Start a battle with the selected enemy
+* scrCutSceneFinish() - End the cutscene
+* scrCutSceneEmote(Object, Sprite) - Have the selected object spawn an emote
+* scrCutSceneCamera(Target) - Change the current focus of the camera
+* scrCutSceneMoveToObject(Object, Speed, ObjectFollow, *FinishDistance = 0) - Move the selected object to another object
 
 ***
 
@@ -35,12 +35,22 @@ Next, fill in the array with the scripts in the order you want. Make sure to inc
 ```
 ## Example
 ```
-CutScene = //A group of scenes
+Text[Line] = "Hey its a crab";
+TextInitial[Line] = new TextInit(0.05, c_black, 0, oDog);
+TextExt[Line] = [];
+
+Line++;
+
+Text[Line] = "look ok we get it, u were bullied as a kid, %fi really dont care";
+TextInitial[Line] = new TextInit(0.05, c_red, 0, oCrab);
+TextExt[Line] = [0.1];
+
+CutScene = //A group of scenes - "CutScene" is the name of the cutscene
 [
-    [scrCutSceneMove, instance_find(oDogPaddler,0), 3, 2440, 1152, false],
+    [scrCutSceneMove, instance_find(oDog,0), 3, 2440, 1152, false],
     [scrCutSceneWait, 1],
     [scrCutSceneMove, instance_find(oCrab,0), 3, 2540, 1152, false],
-    [scrCutSceneTextBox, ["Hey its a crab", "look ok we get it, u were bullied as a kid, i really dont care"],[sDogpaddlerface,sCrab],[0,0]],
+    [scrCutSceneTextBox, Text, TextInitial, TextExt],
     [scrCutSceneWait, 0.5],
     [scrCutSceneBattle, oCrab],
     [scrCutSceneFinish]
@@ -54,5 +64,5 @@ That is it! To execute the cutscene, run the 'scrCreateCutScene' script and ente
 
 ## Example
 ```
- scrCreateCutScene(CutScene);
+ scrCreateCutScene(CutScene); // "CutScene" will be replaced with whatever you called the cutscene
 ```
