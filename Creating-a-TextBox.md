@@ -19,6 +19,13 @@ Next is understanding the 'new TextInit()' section. In summary, it is an array b
 ```
 new TextInit(TextSpeed, Color, AutoNext, Speaker);
 ```
+**NOTE: The speaker of the text box must have the following variables in order to function properly!**
+```
+//Textbox variables
+Voice				= sndSelect;
+Font				= fnt_dialogue;
+Name				= "OldMan";
+```
 ***
 Current special formats possible:
 * '%f' - Text Speed
@@ -34,9 +41,9 @@ TextInitial[Line] = new TextInit(0.05, c_black, 0, oDog);
 TextExt[Line] = [];
 
 Line++;
-Text[Line] = "look ok we get it, u were bullied as a kid, %fi really dont care";
+Text[Line] = "look ok we get it, u were bullied as a kid, %fi really dont %ccare";
 TextInitial[Line] = new TextInit(0.05, c_red, 0, oCrab);
-TextExt[Line] = [0.1];
+TextExt[Line] = [0.1, c_green];
 ```
 
 ***
