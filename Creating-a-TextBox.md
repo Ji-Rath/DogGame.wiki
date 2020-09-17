@@ -20,6 +20,10 @@ Next is understanding the 'new TextInit()' section. In summary, it is an array b
 new TextInit(TextSpeed, Color, AutoNext, Speaker);
 ```
 ***
+Current special formats possible:
+* '%f' - Text Speed
+* '%s' - Text Color
+* '%c' - Script
 A more detailed example can be found below.
 ### Example
 ```
@@ -37,9 +41,9 @@ TextExt[Line] = [0.1];
 
 ***
 
-That is it. To execute the textbox, create a textbox using the 'scrCreateTextBox' script and insert the text as one of the arguments
+That is it. To execute the textbox, create a textbox using the 'CreateTextEvent()' script and insert the 3 arguments. In addition, the same can be done in cutscenes when you want a text event, except you would use scrCutSceneTextBox().
 
 ### Example
 ```
-scrCreateTextBox(Text, TextInit, TextExt);
+CreateTextEvent(Text, TextInit, TextExt);
 ```
