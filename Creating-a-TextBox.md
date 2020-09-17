@@ -29,9 +29,8 @@ Name				= "OldMan";
 ***
 Current special formats possible:
 * '%f' - Text Speed
-* '%s' - Text Color
-* '%c' - Script
-A more detailed example can be found below.
+* '%c' - Text Color
+* '%s' - Script
 ### Example
 ```
 var Text, TextInitial, TextExt, Line;
@@ -41,9 +40,9 @@ TextInitial[Line] = new TextInit(0.05, c_black, 0, oDog);
 TextExt[Line] = [];
 
 Line++;
-Text[Line] = "look ok we get it, u were bullied as a kid, %fi really dont %ccare";
+Text[Line] = "%slook ok we get it, u were bullied as a kid, %fi really dont %ccare";
 TextInitial[Line] = new TextInit(0.05, c_red, 0, oCrab);
-TextExt[Line] = [0.1, c_green];
+TextExt[Line] = [[show_debug_message, "test!"],0.1, c_green];
 ```
 
 ***
