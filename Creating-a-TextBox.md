@@ -46,7 +46,7 @@ Text[Line] = "%slook ok we get it, u were bullied as a kid, %fi really dont %cca
 TextInitial[Line] = new TextInit(0.05, c_red, 0, oCrab);
 TextExt[Line] = [[show_debug_message, "test!"],0.1, c_green];
 ```
-![TextBoxExample](https://thumbs.gfycat.com/HiddenPlushErmine-mobile.mp4)
+![TextBoxExample](https://media.giphy.com/media/e9RFTx860V8bYgR00D/giphy.gif)
 ***
 
 That is it. To execute the textbox, create a textbox using the 'CreateTextEvent()' script and insert the 3 arguments. In addition, the same can be done in cutscenes when you want a text event, except you would use scrCutSceneTextBox().
